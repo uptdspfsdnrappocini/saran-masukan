@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulir Layanan, Aduan, dan Saran Sekolah</title>
+<meta name="description" content="Sampaikan aspirasi, saran, dan pengaduan Anda kepada sekolah melalui WhatsApp. Identitas dapat dirahasiakan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{
+  --navy:#0B2545; --navy2:#13315C; --teal:#0FA38A; --teal-d:#0B7F6C; --mint:#E3F6F1;
+  --bg:#F3F7FB; --card:#fff; --ink:#14233B; --muted:#5F6F86; --line:#DDE5EF; --err:#C8352E; --errbg:#FDECEA;
+  --r:20px; --shadow:0 10px 30px rgba(11,37,69,.08);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid rgba(15,163,138,.45);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{width:min(1080px,100% - 32px);margin-inline:auto}
+svg.lucide{width:1.2em;height:1.2em;stroke-width:2}
+
+/* NAV */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);background:none;border:0;cursor:pointer;font-size:.95rem}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;display:grid;place-items:center}
+.logo svg{width:20px;height:20px}
+.links{display:flex;gap:6px}
+.links button{background:none;border:0;padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:500;color:var(--muted);transition:.2s}
+.links button:hover,.links button.on{background:var(--mint);color:var(--teal-d)}
+
+main{flex:1}
+.view{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 70%);color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(15,163,138,.35),transparent 70%)}
+.hero .wrap{display:grid;gap:28px;padding:44px 0 56px;position:relative;z-index:1;align-items:center}
+.hero h1{font-size:clamp(1.9rem,6.5vw,3.2rem);font-weight:800;line-height:1.12;letter-spacing:-.01em}
+.hero p.sub{margin-top:14px;color:#C9D6E8;max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font-weight:600;border-radius:14px;padding:14px 24px;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--teal);color:#fff;box-shadow:0 8px 20px rgba(15,163,138,.35)}
+.btn-main:hover{background:var(--teal-d)}
+.btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal-d)}
+.btn-wa{background:#25D366;color:#053B1B;box-shadow:0 8px 20px rgba(37,211,102,.3)}
+.btn-wa:hover{background:#1FBE5A}
+.btn-danger{background:var(--err);color:#fff}
+.btn-lg{padding:16px 30px;font-size:1.02rem}
+.hero .btn{margin-top:26px}
+.art{max-width:380px;width:100%;justify-self:center}
+.chips{display:grid;gap:12px;margin-top:-28px;position:relative;z-index:2}
+.chip{background:var(--card);border-radius:var(--r);padding:18px;display:flex;gap:14px;align-items:flex-start;box-shadow:var(--shadow)}
+.chip .ic{flex:none;width:44px;height:44px;border-radius:14px;background:var(--mint);color:var(--teal-d);display:grid;place-items:center}
+.chip h3{font-size:.98rem;color:var(--navy)}
+.chip p{font-size:.86rem;color:var(--muted)}
+.steps-info{margin:36px auto 12px;text-align:center;color:var(--muted);font-size:.9rem}
+
+/* FORM */
+.formshell{width:min(720px,100% - 24px);margin:22px auto 40px}
+.progress{margin-bottom:16px}
+.ptop{display:flex;justify-content:space-between;font-size:.86rem;font-weight:600;color:var(--navy);margin-bottom:8px}
+.ptop span:last-child{color:var(--muted);font-weight:500}
+.bar{height:8px;background:#E2EAF3;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:33%;background:linear-gradient(90deg,var(--teal),#3DD6B5);border-radius:99px;transition:width .4s ease}
+.panel{background:var(--card);border-radius:24px;padding:22px 18px;box-shadow:var(--shadow);animation:in .3s ease}
+@media(min-width:600px){.panel{padding:32px}}
+.panel h2{font-size:1.25rem;color:var(--navy);display:flex;gap:10px;align-items:center}
+.panel h2 svg{color:var(--teal)}
+.panel .lead{color:var(--muted);font-size:.88rem;margin:4px 0 20px}
+.sec{font-weight:600;color:var(--navy);margin:22px 0 10px;font-size:.95rem}
+.field{margin-bottom:16px}
+label.l{display:block;font-size:.85rem;font-weight:500;margin-bottom:6px}
+label.l small{color:var(--muted);font-weight:400}
+.req{color:var(--err)}
+input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;background:#F8FAFD;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;transition:.2s;font-size:.95rem}
+textarea{min-height:150px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--teal);background:#fff;box-shadow:0 0 0 4px rgba(15,163,138,.12)}
+.has-err input,.has-err select,.has-err textarea{border-color:var(--err);background:var(--errbg)}
+.err{display:none;color:var(--err);font-size:.8rem;margin-top:6px;gap:6px;align-items:center}
+.has-err .err{display:flex}
+.counter{text-align:right;font-size:.75rem;color:var(--muted);margin-top:4px}
+
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer;width:100%;height:100%}
+.opt .box{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:16px 10px;border:1.5px solid var(--line);border-radius:16px;background:#fff;transition:.2s;height:100%;font-size:.88rem;font-weight:500}
+.opt .box svg{width:24px;height:24px;color:var(--muted);transition:.2s}
+.opt input:checked+.box{border-color:var(--teal);background:var(--mint);color:var(--navy);box-shadow:0 0 0 3px rgba(15,163,138,.15)}
+.opt input:checked+.box svg{color:var(--teal-d)}
+.opt input:focus-visible+.box{outline:3px solid rgba(15,163,138,.45);outline-offset:2px}
+.opt:hover .box{border-color:#9ED9CC}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:600px){.cats{grid-template-columns:repeat(3,1fr)}}
+.cats .box{min-height:112px;justify-content:center}
+.cats .box svg{width:28px;height:28px}
+.cats .last{grid-column:1/-1}
+@media(min-width:600px){.cats .last{grid-column:auto}}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chipset .opt .box{flex-direction:row;padding:10px 16px;border-radius:999px}
+.tips{background:var(--mint);border-radius:16px;padding:14px 16px;margin-bottom:18px;font-size:.84rem;color:#0A5C4E}
+.tips b{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.tips ul{padding-left:20px}
+.slide{overflow:hidden;max-height:0;opacity:0;transition:max-height .35s ease,opacity .3s}
+.slide.open{max-height:520px;opacity:1}
+.slide>div{padding:2px 2px 0}
+
+.actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.actions .grow{flex:1}
+.tools{display:flex;justify-content:center;margin-top:14px}
+.link{background:none;border:0;color:var(--muted);cursor:pointer;font-size:.84rem;display:inline-flex;gap:6px;align-items:center;padding:8px 12px;border-radius:10px}
+.link:hover{color:var(--err);background:var(--errbg)}
+
+/* PREVIEW */
+.pv{border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;position:relative}
+.pv h4{font-size:.85rem;color:var(--teal-d);display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.pv dl{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:.88rem}
+.pv dt{color:var(--muted)}
+.pv dd{font-weight:500;word-break:break-word}
+.pv .txt{white-space:pre-wrap;font-size:.9rem;word-break:break-word}
+.pv .edit{position:absolute;top:10px;right:10px;background:var(--mint);color:var(--teal-d);border:0;border-radius:10px;padding:6px 12px;font-size:.78rem;font-weight:600;cursor:pointer;display:flex;gap:6px;align-items:center}
+.pv .edit:hover{background:#CBEDE5}
+.ask{display:flex;gap:12px;background:#FFF8E6;border:1.5px solid #F4DFA3;border-radius:16px;padding:14px 16px;margin:16px 0 0;font-size:.88rem;font-weight:500;color:#6B4E00}
+
+/* DONE */
+.done{text-align:center;padding:40px 20px}
+.done .big{width:76px;height:76px;border-radius:50%;background:var(--mint);color:var(--teal-d);display:grid;place-items:center;margin:0 auto 16px}
+.done .big svg{width:36px;height:36px}
+.done h2{justify-content:center}
+.done p{color:var(--muted);font-size:.9rem;margin:10px auto 0;max-width:30em}
+.done .actions{justify-content:center}
+
+/* MODAL / LOADING / TOAST */
+.ov{position:fixed;inset:0;background:rgba(11,37,69,.55);backdrop-filter:blur(3px);display:grid;place-items:center;z-index:50;padding:20px;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.dlg{background:#fff;border-radius:22px;padding:26px;max-width:380px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.25);animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.dlg h3{color:var(--navy);margin-bottom:6px}
+.dlg p{color:var(--muted);font-size:.9rem}
+.dlg .actions{margin-top:20px}
+.dlg .actions .btn{flex:1;padding:12px}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--mint);border-top-color:var(--teal);animation:sp .8s linear infinite;margin:0 auto 14px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:60;width:max-content;max-width:calc(100% - 32px);display:flex;gap:10px;align-items:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast svg{color:#3DD6B5;flex:none}
+
+footer{background:var(--navy);color:#AFC0D8;text-align:center;font-size:.82rem;padding:22px 16px;margin-top:auto}
+
+@media(min-width:760px){
+  .hero .wrap{grid-template-columns:1.1fr .9fr;padding:72px 0 88px}
+  .chips{grid-template-columns:repeat(3,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <button class="brand" data-go="home" aria-label="Ke beranda">
+      <span class="logo"><i data-lucide="graduation-cap"></i></span>
+      <span>Layanan Aspirasi Sekolah</span>
+    </button>
+    <nav class="links" aria-label="Navigasi utama">
+      <button data-go="home" id="nav-home" class="on">Beranda</button>
+      <button data-go="form" id="nav-form">Isi Formulir</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- BERANDA -->
+<section id="home" class="view">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>SUARA ANDA, PERBAIKAN KAMI</h1>
+        <p class="sub">Sampaikan aspirasi, saran, dan pengaduan Anda demi mewujudkan lingkungan sekolah yang lebih baik.</p>
+        <button class="btn btn-main btn-lg" data-go="form"><i data-lucide="pen-line"></i>Mulai Mengisi Formulir</button>
+      </div>
+      <svg class="art" viewBox="0 0 360 300" role="img" aria-label="Ilustrasi gedung sekolah dengan balon percakapan">
+        <circle cx="180" cy="160" r="128" fill="#fff" fill-opacity=".07"/>
+        <rect x="70" y="150" width="220" height="100" rx="8" fill="#fff"/>
+        <path d="M60 152 180 82 300 152Z" fill="#0FA38A"/>
+        <rect x="160" y="196" width="40" height="54" rx="6" fill="#13315C"/>
+        <rect x="90" y="176" width="36" height="30" rx="5" fill="#E3F6F1"/>
+        <rect x="234" y="176" width="36" height="30" rx="5" fill="#E3F6F1"/>
+        <rect x="177" y="40" width="3" height="42" fill="#fff"/><path d="M180 40h30l-8 8 8 8h-30z" fill="#3DD6B5"/>
+        <rect x="14" y="52" width="118" height="56" rx="16" fill="#fff"/><path d="M40 108l-6 18 22-18z" fill="#fff"/>
+        <rect x="30" y="68" width="70" height="7" rx="3.5" fill="#13315C"/><rect x="30" y="84" width="46" height="7" rx="3.5" fill="#9AB0CC"/>
+        <rect x="226" y="86" width="120" height="56" rx="16" fill="#25D366"/><path d="M322 142l8 18-26-18z" fill="#25D366"/>
+        <rect x="242" y="102" width="72" height="7" rx="3.5" fill="#053B1B"/><rect x="242" y="118" width="44" height="7" rx="3.5" fill="#fff" fill-opacity=".7"/>
+        <rect x="40" y="250" width="280" height="8" rx="4" fill="#fff" fill-opacity=".18"/>
+      </svg>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="chips">
+      <div class="chip"><span class="ic"><i data-lucide="shield-check"></i></span><div><h3>Identitas Dapat Dirahasiakan</h3><p>Pilih mode anonim jika Anda tidak ingin mencantumkan nama.</p></div></div>
+      <div class="chip"><span class="ic"><i data-lucide="trending-up"></i></span><div><h3>Untuk Mutu Layanan</h3><p>Setiap masukan adalah bagian dari upaya peningkatan mutu layanan sekolah.</p></div></div>
+      <div class="chip"><span class="ic"><i data-lucide="message-circle"></i></span><div><h3>Langsung via WhatsApp</h3><p>Pesan disusun otomatis. Anda yang menekan kirim di WhatsApp.</p></div></div>
+    </div>
+    <p class="steps-info">Hanya 3 langkah singkat: identitas, kategori, lalu isi saran atau aduan.</p>
+  </div>
+</section>
+
+<!-- FORMULIR -->
+<section id="form" class="view" hidden>
+  <div class="formshell">
+    <div class="progress" id="progress">
+      <div class="ptop"><span id="ptitle">Langkah 1 dari 3</span><span id="psub">Identitas</span></div>
+      <div class="bar"><i id="pbar"></i></div>
+    </div>
+
+    <!-- LANGKAH 1 -->
+    <div class="panel" data-step="1">
+      <h2><i data-lucide="school"></i>Identitas Sekolah dan Pengisi</h2>
+      <p class="lead">Mulai dengan sekolah yang dituju dan siapa yang menyampaikan.</p>
+
+      <div class="sec" style="margin-top:0">Identitas Sekolah</div>
+      <div class="field" data-f="school">
+        <label class="l" for="school">Nama Sekolah <span class="req">*</span></label>
+        <input type="text" id="school" data-k="school" autocomplete="organization" placeholder="Contoh: nama sekolah lengkap">
+        <div class="err"><i data-lucide="alert-circle"></i><span></span></div>
+      </div>
+      <div class="field" data-f="date">
+        <label class="l" for="date">Tanggal Pengisian <small>(otomatis, dapat diubah)</small></label>
+        <input type="date" id="date" data-k="date">
+        <div class="err"><i data-lucide="alert-circle"></i><span></span></div>
+      </div>
+
+      <div class="sec">Identitas Pengisi</div>
+      <div class="seg">
+        <label class="opt"><input type="radio" name="mode" value="anon"><span class="box"><i data-lucide="eye-off"></i>Anonim<small style="color:var(--muted);font-weight:400">Tanpa identitas</small></span></label>
+        <label class="opt"><input type="radio" name="mode" value="id" checked><span class="box"><i data-lucide="user-round"></i>Mengisi Identitas<small style="color:var(--muted);font-weight:400">Nama dan status</small></span></label>
+      </div>
+      <div class="slide open" id="idbox"><div>
+        <div class="field" style="margin-top:18px" data-f="name">
+          <label class="l" for="name">Nama Lengkap <span class="req">*</span></label>
+          <input type="text" id="name" data-k="name" autocomplete="name" placeholder="Nama lengkap Anda">
+          <div class="err"><i data-lucide="alert-circle"></i><span></span></div>
+        </div>
+        <div class="field" data-f="status">
+          <label class="l" for="status">Status Pengisi <span class="req">*</span></label>
+          <select id="status" data-k="status">
+            <option value="">Pilih status…</option>
+            <option>Siswa</option><option>Orang Tua/Wali</option><option>Guru/Staf</option><option>Masyarakat</option>
+          </select>
+          <div class="err"><i data-lucide="alert-circle"></i><span></span></div>
+        </div>
+        <div class="field" data-f="role">
+          <label class="l" for="role">Kelas/Jabatan <small>(opsional)</small></label>
+          <input type="text" id="role" data-k="role" placeholder="Contoh: Kelas 5A / Wali murid kelas 5A / Guru Matematika">
+        </div>
+        <div class="field" data-f="phone">
+          <label class="l" for="phone">Nomor HP/WhatsApp <small>(opsional)</small></label>
+          <input type="tel" id="phone" data-k="phone" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx">
+          <div class="err"><i data-lucide="alert-circle"></i><span></span></div>
+        </div>
+      </div></div>
+      <p id="anonnote" class="tips" style="margin:18px 0 0" hidden><b><i data-lucide="shield-check"></i>Mode anonim aktif</b>Nama, status, kelas/jabatan, dan nomor HP tidak diminta dan tidak dicantumkan dalam pesan.</p>
+
+      <div class="actions"><button class="btn btn-main grow" data-next="1">Lanjut<i data-lucide="arrow-right"></i></button></div>
+    </div>
+
+    <!-- LANGKAH 2 -->
+    <div class="panel" data-step="2" hidden>
+      <h2><i data-lucide="layout-grid"></i>Kategori dan Tujuan</h2>
+      <p class="lead">Pilih topik yang paling sesuai dan siapa yang dituju.</p>
+
+      <div class="field" data-f="cat">
+        <div class="sec" style="margin-top:0">Kategori <span class="req">*</span></div>
+        <div class="cats" id="cats"></div>
+        <div class="err"><i data-lucide="alert-circle"></i><span></span></div>
+      </div>
+
+      <div class="field" data-f="target">
+        <div class="sec">Dituju Kepada <span class="req">*</span></div>
+        <div class="chipset" id="targets"></div>
+        <div class="err"><i data-lucide="alert-circle"></i><span></span></div>
+      </div>
+      <div class="slide" id="otherbox"><div>
+        <div class="field" data-f="targetOther">
+          <label class="l" for="targetOther">Tuliskan tujuan Anda <span class="req">*</span></label>
+          <input type="text" id="targetOther" data-k="targetOther" placeholder="Contoh: Komite Sekolah, Wali kelas, dll.">
+          <div class="err"><i data-lucide="alert-circle"></i><span></span></div>
+        </div>
+      </div></div>
+
+      <div class="actions">
+        <button class="btn btn-ghost" data-prev="2"><i data-lucide="arrow-left"></i>Kembali</button>
+        <button class="btn btn-main grow" data-next="2">Lanjut<i data-lucide="arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- LANGKAH 3 -->
+    <div class="panel" data-step="3" hidden>
+      <h2><i data-lucide="message-square-text"></i>Isi Saran / Aduan</h2>
+      <p class="lead">Ceritakan dengan jelas agar mudah ditindaklanjuti.</p>
+      <div class="tips"><b><i data-lucide="lightbulb"></i>Petunjuk pengisian</b>
+        <ul><li>Gunakan bahasa yang sopan dan jelas.</li><li>Jelaskan permasalahan secara spesifik.</li><li>Sampaikan solusi atau harapan jika memungkinkan.</li></ul></div>
+      <div class="field" data-f="issue">
+        <label class="l" for="issue">Isi Saran / Aduan <span class="req">*</span></label>
+        <textarea id="issue" data-k="issue" maxlength="1500" placeholder="Jelaskan saran, masukan, atau permasalahan yang ingin Anda sampaikan..."></textarea>
+        <div class="counter"><span data-c="issue">0</span>/1500</div>
+        <div class="err"><i data-lucide="alert-circle"></i><span></span></div>
+      </div>
+      <div class="field" data-f="proposal">
+        <label class="l" for="proposal">Usulan Perbaikan <small>(opsional)</small></label>
+        <textarea id="proposal" data-k="proposal" maxlength="1500" placeholder="Berikan usulan atau solusi yang menurut Anda dapat dilakukan oleh pihak sekolah..."></textarea>
+        <div class="counter"><span data-c="proposal">0</span>/1500</div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" data-prev="3"><i data-lucide="arrow-left"></i>Kembali</button>
+        <button class="btn btn-ghost grow" id="toPreview"><i data-lucide="eye"></i>Lihat Pratinjau</button>
+      </div>
+      <div class="actions" style="margin-top:10px"><button class="btn btn-wa btn-lg grow" id="sendFrom3"><span class="waic"></span>Kirim ke WhatsApp</button></div>
+    </div>
+
+    <!-- PRATINJAU -->
+    <div class="panel" data-step="preview" hidden>
+      <h2><i data-lucide="clipboard-check"></i>Pratinjau</h2>
+      <p class="lead">Periksa kembali. Tekan Ubah pada bagian yang ingin diperbaiki.</p>
+      <div id="pvbody"></div>
+      <div class="ask"><i data-lucide="help-circle"></i><span>Apakah Anda yakin data yang dimasukkan sudah benar?</span></div>
+      <div class="actions">
+        <button class="btn btn-ghost" id="pvBack"><i data-lucide="pencil"></i>Ubah Jawaban</button>
+        <button class="btn btn-wa grow" id="pvSend"><span class="waic"></span>Lanjut ke WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="tools" id="tools"><button class="link" id="resetBtn"><i data-lucide="rotate-ccw"></i>Reset formulir</button></div>
+  </div>
+</section>
+
+<!-- SELESAI -->
+<section id="done" class="view" hidden>
+  <div class="formshell"><div class="panel done">
+    <div class="big"><i data-lucide="message-circle"></i></div>
+    <h2>WhatsApp sudah dibuka</h2>
+    <p>Pesan Anda sudah tersusun di WhatsApp, tetapi <b>belum terkirim</b>. Tekan tombol kirim di WhatsApp untuk menyampaikannya kepada pihak sekolah.</p>
+    <div class="actions">
+      <button class="btn btn-wa" id="reopen"><span class="waic"></span>Buka WhatsApp lagi</button>
+      <button class="btn btn-ghost" id="newForm"><i data-lucide="file-plus"></i>Isi formulir baru</button>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer>© 2026 Layanan Aspirasi Sekolah. Semua Hak Dilindungi.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"><i data-lucide="check-circle-2"></i><span></span></div>
+<div id="modal"></div>
+
+<script>
+/* ===== PENGATURAN ===== */
+const WA_NUMBER = '6285340964640';   // 085340964640 dalam format internasional
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzNruqwMlXJCAG4SIOAroImldYSKWEDK2bH62sazzfyQU7Tqwz69MdB0cF0HpF_yPCe/exec';                // OPSIONAL: tempel URL Web App Google Apps Script (lihat Code.gs). Kosongkan jika tidak dipakai.
+
+/* ===== DATA ===== */
+const CATS = [
+  ['Layanan Administrasi / TU','file-text'],
+  ['Pembelajaran / Guru','book-open'],
+  ['Sarana dan Prasarana','building-2'],
+  ['Kebersihan dan Lingkungan Sekolah','leaf'],
+  ['Kedisiplinan dan Tata Tertib','scale'],
+  ['Pelayanan Sekolah','heart-handshake'],
+  ['Lainnya','ellipsis']
+];
+const TARGETS = ['Kepala Sekolah','Guru','TU / Administrasi','Sarpras','Lainnya'];
+const WA_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 0 0 5.6 1.4h.1c6.5 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.200-3.5-8.300zM12 21.700h-.1a9.900 9.900 0 0 1-5-1.400l-.4-.2-3.800 1 1-3.700-.2-.4a9.800 9.800 0 0 1-1.500-5.200C2.100 6.500 6.500 2.100 12 2.100c2.600 0 5.100 1 6.900 2.900a9.700 9.700 0 0 1 2.900 6.900c0 5.400-4.400 9.800-9.800 9.800zm5.400-7.300c-.3-.1-1.800-.9-2-1-.3-.1-.5-.1-.7.100l-.9 1.100c-.2.200-.3.200-.6.100a8 8 0 0 1-4-3.500c-.3-.5.300-.5.900-1.600.1-.2 0-.4 0-.5l-.9-2.100c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1 1-1 2.500s1.100 2.900 1.200 3.100c.2.200 2.100 3.300 5.200 4.600 1.900.8 2.700.9 3.600.7.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400-.1-.2-.3-.2-.6-.4z"/></svg>';
+
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const icons = ()=>lucide.createIcons();
+
+const todayISO = ()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+const blank = ()=>({anon:false,school:'',date:todayISO(),name:'',status:'',role:'',phone:'',cat:'',target:'',targetOther:'',issue:'',proposal:''});
+let S = blank();
+let curStep = 1, lastUrl = '';
+
+/* ===== NAVIGASI ===== */
+function showView(v){
+  ['home','form','done'].forEach(id=>$('#'+id).hidden = id!==v);
+  $('#nav-home').classList.toggle('on', v==='home');
+  $('#nav-form').classList.toggle('on', v==='form');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+const PSUB = {1:'Identitas',2:'Kategori & tujuan',3:'Isi saran / aduan',preview:'Pratinjau'};
+function showStep(n){
+  curStep = n;
+  $$('.panel[data-step]').forEach(p=>p.hidden = String(p.dataset.step)!==String(n));
+  const num = n==='preview'?3:n;
+  $('#ptitle').textContent = n==='preview' ? 'Pratinjau' : `Langkah ${n} dari 3`;
+  $('#psub').textContent = PSUB[n];
+  $('#pbar').style.width = (n==='preview'?100:(num/3*100))+'%';
+  if(n==='preview') renderPreview();
+  showView('form');
+}
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>{ b.dataset.go==='form'?showView('form'):showView(b.dataset.go); }));
+$$('[data-next]').forEach(b=>b.addEventListener('click',()=>{ const n=+b.dataset.next; if(validate(n)) showStep(n+1); }));
+$$('[data-prev]').forEach(b=>b.addEventListener('click',()=>showStep(+b.dataset.prev-1)));
+
+/* ===== RENDER OPSI ===== */
+$('#cats').innerHTML = CATS.map(([t,ic],i)=>`<label class="opt ${i===CATS.length-1?'last':''}"><input type="radio" name="cat" value="${t}"><span class="box"><i data-lucide="${ic}"></i>${t}</span></label>`).join('');
+$('#targets').innerHTML = TARGETS.map(t=>`<label class="opt"><input type="radio" name="target" value="${t}"><span class="box">${t}</span></label>`).join('');
+$$('.waic').forEach(e=>e.innerHTML=WA_SVG);
+
+/* ===== BINDING INPUT ===== */
+$$('[data-k]').forEach(el=>{
+  el.addEventListener('input',()=>{
+    S[el.dataset.k]=el.value;
+    clearErr(el.dataset.k);
+    const c=$(`[data-c="${el.dataset.k}"]`); if(c) c.textContent=el.value.length;
+  });
+});
+$$('input[name=mode]').forEach(r=>r.addEventListener('change',()=>{ S.anon = r.value==='anon' && r.checked ? true : (r.checked?false:S.anon); syncMode(); clearErr('name');clearErr('status'); }));
+$$('input[name=cat]').forEach(r=>r.addEventListener('change',()=>{S.cat=r.value;clearErr('cat')}));
+$$('input[name=target]').forEach(r=>r.addEventListener('change',()=>{S.target=r.value;clearErr('target');syncTarget()}));
+function syncMode(){
+  $('#idbox').classList.toggle('open',!S.anon);
+  $('#anonnote').hidden = !S.anon;
+}
+function syncTarget(){ $('#otherbox').classList.toggle('open', S.target==='Lainnya'); }
+
+/* Isi ulang tampilan dari state (dipakai saat reset / kembali) */
+function hydrate(){
+  $$('[data-k]').forEach(el=>{el.value=S[el.dataset.k]||''; const c=$(`[data-c="${el.dataset.k}"]`); if(c) c.textContent=el.value.length;});
+  $$('input[name=mode]').forEach(r=>r.checked = (r.value==='anon')===S.anon);
+  $$('input[name=cat]').forEach(r=>r.checked = r.value===S.cat);
+  $$('input[name=target]').forEach(r=>r.checked = r.value===S.target);
+  syncMode(); syncTarget();
+  $$('.has-err').forEach(f=>f.classList.remove('has-err'));
+}
+
+/* ===== VALIDASI ===== */
+function setErr(k,msg){ const f=$(`[data-f="${k}"]`); if(!f) return; f.classList.add('has-err'); $('.err span',f).textContent=msg; }
+function clearErr(k){ const f=$(`[data-f="${k}"]`); if(f) f.classList.remove('has-err'); }
+function validate(step){
+  const E={};
+  if(step===1){
+    if(!S.school.trim()) E.school='Nama sekolah wajib diisi ya.';
+    if(!S.date) E.date='Tanggal pengisian tidak boleh kosong.';
+    if(!S.anon){
+      if(!S.name.trim()) E.name='Nama lengkap wajib diisi, atau pilih mode Anonim.';
+      if(!S.status) E.status='Silakan pilih status Anda.';
+      if(S.phone.trim() && !/^\+?[0-9\s\-]{9,18}$/.test(S.phone.trim())) E.phone='Nomor belum sesuai. Contoh: 081234567890 (boleh dikosongkan).';
+    }
+  }
+  if(step===2){
+    if(!S.cat) E.cat='Pilih salah satu kategori.';
+    if(!S.target) E.target='Pilih tujuan penyampaian.';
+    else if(S.target==='Lainnya' && !S.targetOther.trim()) E.targetOther='Tuliskan tujuan Anda.';
+  }
+  if(step===3){
+    if(!S.issue.trim()) E.issue='Isi saran atau aduan wajib diisi.';
+  }
+  Object.entries(E).forEach(([k,m])=>setErr(k,m));
+  const first=Object.keys(E)[0];
+  if(first){ const f=$(`[data-f="${first}"]`); f.scrollIntoView({behavior:'smooth',block:'center'}); const i=$('input,select,textarea',f); if(i&&i.type!=='radio') i.focus({preventScroll:true}); toast('Ada kolom yang perlu dilengkapi.','alert-circle'); }
+  return !first;
+}
+const validateAll = ()=>{ for(const n of [1,2,3]){ if(!validate(n)){ showStep(n); validate(n); return false; } } return true; };
+
+/* ===== PESAN WHATSAPP ===== */
+function fmtDate(iso){
+  if(!iso) return '-';
+  const [y,m,d]=iso.split('-').map(Number);
+  return new Date(y,m-1,d).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+}
+const val = (v,alt='-')=> (v&&v.trim()) ? v.trim() : alt;
+function targetText(){ return S.target==='Lainnya' ? `Lainnya: ${S.targetOther.trim()}` : S.target; }
+function buildMessage(){
+  const a=S.anon;
+  return [
+    'FORMULIR LAYANAN / ADUAN / SARAN SEKOLAH','',
+    `Nama Sekolah: ${S.school.trim()}`,
+    `Tanggal: ${fmtDate(S.date)}`,'',
+    'IDENTITAS PENGISI',
+    `Nama: ${a?'Anonim':S.name.trim()}`,
+    `Status: ${a?'Anonim':S.status}`,
+    `Kelas/Jabatan: ${a?'Tidak Dicantumkan':val(S.role,'Tidak Dicantumkan')}`,
+    `No. HP/WA: ${a?'Tidak Dicantumkan':val(S.phone,'Tidak Dicantumkan')}`,'',
+    'KATEGORI',S.cat,'',
+    'DITUJUKAN KEPADA',targetText(),'',
+    'ISI SARAN / ADUAN',S.issue.trim(),'',
+    'USULAN PERBAIKAN',val(S.proposal,'Tidak ada usulan')
+  ].join('\n');
+}
+const waUrl = ()=>`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(buildMessage())}`;
+
+/* ===== PRATINJAU ===== */
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function renderPreview(){
+  const a=S.anon;
+  $('#pvbody').innerHTML = `
+  <div class="pv"><button class="edit" data-edit="1"><i data-lucide="pencil"></i>Ubah</button><h4><i data-lucide="school"></i>Sekolah</h4>
+    <dl><dt>Nama Sekolah</dt><dd>${esc(S.school.trim())}</dd><dt>Tanggal</dt><dd>${esc(fmtDate(S.date))}</dd></dl></div>
+  <div class="pv"><button class="edit" data-edit="1"><i data-lucide="pencil"></i>Ubah</button><h4><i data-lucide="user-round"></i>Identitas Pengisi</h4>
+    <dl><dt>Nama</dt><dd>${a?'Anonim':esc(S.name.trim())}</dd><dt>Status</dt><dd>${a?'Anonim':esc(S.status)}</dd>
+    <dt>Kelas/Jabatan</dt><dd>${a?'Tidak Dicantumkan':esc(val(S.role,'Tidak Dicantumkan'))}</dd>
+    <dt>No. HP/WA</dt><dd>${a?'Tidak Dicantumkan':esc(val(S.phone,'Tidak Dicantumkan'))}</dd></dl></div>
+  <div class="pv"><button class="edit" data-edit="2"><i data-lucide="pencil"></i>Ubah</button><h4><i data-lucide="layout-grid"></i>Kategori dan Tujuan</h4>
+    <dl><dt>Kategori</dt><dd>${esc(S.cat)}</dd><dt>Ditujukan</dt><dd>${esc(targetText())}</dd></dl></div>
+  <div class="pv"><button class="edit" data-edit="3"><i data-lucide="pencil"></i>Ubah</button><h4><i data-lucide="message-square-text"></i>Isi Saran / Aduan</h4>
+    <p class="txt">${esc(S.issue.trim())}</p></div>
+  <div class="pv"><button class="edit" data-edit="3"><i data-lucide="pencil"></i>Ubah</button><h4><i data-lucide="lightbulb"></i>Usulan Perbaikan</h4>
+    <p class="txt">${esc(val(S.proposal,'Tidak ada usulan'))}</p></div>`;
+  $$('[data-edit]').forEach(b=>b.addEventListener('click',()=>showStep(+b.dataset.edit)));
+  icons();
+}
+$('#toPreview').addEventListener('click',()=>{ if(validateAll()) showStep('preview'); });
+$('#pvBack').addEventListener('click',()=>showStep(3));
+
+/* ===== MODAL & TOAST ===== */
+function modal({title,text,ok,cancel='Batal',danger=false}){
+  return new Promise(res=>{
+    const m=$('#modal');
+    m.innerHTML=`<div class="ov" role="dialog" aria-modal="true"><div class="dlg"><h3>${title}</h3><p>${text}</p>
+      <div class="actions"><button class="btn btn-ghost" data-r="0">${cancel}</button><button class="btn ${danger?'btn-danger':'btn-main'}" data-r="1">${ok}</button></div></div></div>`;
+    const done=v=>{m.innerHTML='';res(v)};
+    $$('[data-r]',m).forEach(b=>b.addEventListener('click',()=>done(b.dataset.r==='1')));
+    $('.ov',m).addEventListener('click',e=>{if(e.target.classList.contains('ov'))done(false)});
+    $('[data-r="1"]',m).focus();
+  });
+}
+let tt;
+function toast(msg,ic='check-circle-2'){
+  const t=$('#toast'); t.innerHTML=`<i data-lucide="${ic}"></i><span></span>`; $('span',t).textContent=msg; icons();
+  t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),3200);
+}
+function loading(on){
+  $('#modal').innerHTML = on ? `<div class="ov"><div class="dlg" style="text-align:center"><div class="spin"></div><h3>Menyiapkan pesan…</h3><p>Mohon tunggu sebentar.</p></div></div>` : '';
+}
+
+/* ===== KIRIM KE WHATSAPP ===== */
+async function sendWA(){
+  if(!validateAll()) return;
+  const ok = await modal({title:'Apakah Anda yakin?',text:'Apakah Anda yakin data yang dimasukkan sudah benar? WhatsApp akan dibuka dengan pesan yang sudah tersusun. Anda tetap perlu menekan tombol kirim di WhatsApp.',ok:'Ya, buka WhatsApp',cancel:'Periksa lagi'});
+  if(!ok) return;
+  const win = window.open('','_blank');          // dibuka saat klik agar tidak diblokir browser
+  loading(true);
+  const url = waUrl(); lastUrl = url;
+  logToSheet();                                    // opsional, tidak menghambat
+  await new Promise(r=>setTimeout(r,900));
+  loading(false);
+  if(win){ win.location.href = url; } else { window.location.href = url; }
+  toast('Pesan siap diteruskan ke WhatsApp. Tekan kirim di sana.','message-circle');
+  showView('done');
+}
+$('#sendFrom3').addEventListener('click',sendWA);
+$('#pvSend').addEventListener('click',sendWA);
+$('#reopen').addEventListener('click',()=>{ if(lastUrl) window.open(lastUrl,'_blank') || (location.href=lastUrl); });
+$('#newForm').addEventListener('click',()=>{ S=blank(); hydrate(); showStep(1); });
+
+/* Pencatatan opsional ke Google Sheets (via Apps Script) */
+function logToSheet(){
+  if(!SHEET_URL) return;
+  const a=S.anon;
+  const payload={
+    tanggal:fmtDate(S.date), sekolah:S.school.trim(),
+    nama:a?'Anonim':S.name.trim(), status:a?'Anonim':S.status,
+    kelasJabatan:a?'':S.role.trim(), noHp:a?'':S.phone.trim(),
+    kategori:S.cat, tujuan:targetText(), isi:S.issue.trim(), usulan:S.proposal.trim()
+  };
+  try{ fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).catch(()=>{}); }catch(e){}
+}
+
+/* ===== RESET ===== */
+$('#resetBtn').addEventListener('click',async()=>{
+  const ok=await modal({title:'Reset formulir?',text:'Semua isian akan dihapus dan Anda kembali ke Langkah 1.',ok:'Ya, reset',danger:true});
+  if(ok){ S=blank(); hydrate(); showStep(1); toast('Formulir dikosongkan.','rotate-ccw'); }
+});
+
+/* ===== INIT ===== */
+hydrate(); icons();
+</script>
+</body>
+</html>
